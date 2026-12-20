@@ -1,14 +1,15 @@
 import pandas as pd
 from sqlalchemy import create_engine, URL
+import os
 
 # Database credentials
 url = URL.create(
-    drivername="postgresql",
-    username="postgres",
-    password="Ratan@1994",
-    host="localhost",
-    port=5432,
-    database="painting"
+    drivername="postgresql+psycopg",
+    username=os.getenv("DB_USERNAME"),
+    password=os.getenv("DB_PASSWORD"),
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT")),
+    database=os.getenv("DB_NAME")
 )
 
 db = create_engine(url)
