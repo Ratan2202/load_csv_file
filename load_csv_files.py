@@ -3,8 +3,6 @@ from sqlalchemy import create_engine, URL
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
-
 # Database credentials
 url = URL.create(
     drivername="postgresql+psycopg",
