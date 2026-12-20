@@ -1,0 +1,25 @@
+import pandas as pd
+from sqlalchemy import create_engine, URL
+
+# Database credentials
+url = URL.create(
+    drivername="postgresql",
+    username="postgres",
+    password="Ratan@1994",
+    host="localhost",
+    port=5432,
+    database="painting"
+)
+
+db = create_engine(url)
+conn = db.connect()
+
+files = ['artist','canvas_size','image_link','museum','museum_hours','product_size','subject','work']
+
+for file in files:
+    file_path =rf'D:\Projects\Famous Painting\{file}.csv'
+    df = pd.read_csv(file_path)
+    df.to_sql(file,con=conn, if_exists='replace', index='false')
+    print(f'{file} loaded successfully')
+
+db.dispose()
