@@ -1,11 +1,14 @@
 import pandas as pd
 from sqlalchemy import create_engine, URL
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Database credentials
 url = URL.create(
     drivername="postgresql+psycopg",
-    username=os.getenv("DB_USERNAME"),
+    username=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST"),
     port=int(os.getenv("DB_PORT")),
